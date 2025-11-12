@@ -1,0 +1,22 @@
+name: Bazel CI
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install Bazelisk
+        run: |
+          sudo wget -O /usr/local/bin/bazel https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
+          sudo chmod +x /usr/local/bin/bazel
+          bazel version
+      - name: Build Apps
+        run: |
+          bazel build //cpp-app:vehicle_sim
+          bazel build //py-app:analyze_app
+      - name: Run Tests
+        run: |
+          bazel test //tests:cpp_test
+          bazel test //tests:py_test

@@ -1,0 +1,38 @@
+# Bazel
+bazel-*
+bazel-bin/
+bazel-out/
+bazel-testlogs/
+MODULE.bazel.lock
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# C++ / C build artifacts
+*.o
+*.obj
+*.so
+*.a
+*.exe
+*.dll
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.log
+
+# Local notes
+local_notes.txt

@@ -1,0 +1,28 @@
+# Bazel configuration file for Vehicle Sensor System
+
+# Build settings
+build --jobs=auto
+build --show_timestamps
+
+# Test settings
+test --test_output=errors
+test --test_summary=detailed
+
+# C++ settings
+build --cxxopt=-std=c++17
+build --host_cxxopt=-std=c++17
+
+# Python settings (uncomment if you have custom Python toolchain)
+# build --python_top=//tools/python:python3
+
+# Performance settings
+build --experimental_reuse_sandbox_directories
+
+# Debugging
+build --verbose_failures
+
+# Cache settings (uncomment to enable disk cache)
+# build --disk_cache=~/.cache/bazel
+
+# Remote cache settings (for teams)
+# build --remote_cache=grpc://your-cache-server:9092

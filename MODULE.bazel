@@ -1,0 +1,3 @@
+module(name = "vehicle_sensor")
+
+bazel_dep(name = "rules_python", version = "0.40.0")
